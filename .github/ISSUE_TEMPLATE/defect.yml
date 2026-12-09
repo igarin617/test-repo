@@ -1,0 +1,30 @@
+name: 障害管理
+description: 障害の発生から解決までを記録
+labels: [bug]
+body:
+  - type: input
+    id: test
+    attributes:
+      label: 関連テストID / Issue URL
+  - type: textarea
+    id: symptom
+    attributes:
+      label: 発生事象・再現手順
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: 重大度
+      options: [低, 中, 高, 重大]
+    validations:
+      required: true
+  - type: dropdown
+    id: cause
+    attributes:
+      label: 作り込み工程
+      options: [要件定義, 基本設計, 詳細設計, 製造, 結合テスト, 調査中]
+  - type: textarea
+    id: fix
+    attributes:
+      label: 対応方針・横展開・確認結果

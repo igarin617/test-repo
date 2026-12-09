@@ -1,0 +1,30 @@
+name: 障害報告
+description: テストで発見した障害を登録
+labels: [bug]
+body:
+  - type: input
+    id: test_id
+    attributes:
+      label: 関連テストID
+      placeholder: ITB-001
+  - type: textarea
+    id: event
+    attributes:
+      label: 発生事象・再現手順
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: 重大度
+      options: [低, 中, 高, 重大]
+    validations:
+      required: true
+  - type: input
+    id: cause
+    attributes:
+      label: 原因工程
+  - type: textarea
+    id: action
+    attributes:
+      label: 対応方針・横展開

@@ -1,0 +1,21 @@
+name: 変更申請
+description: 設計・テスト・コード変更を申請
+body:
+  - type: textarea
+    id: change
+    attributes:
+      label: 変更内容と理由
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: 対象テスト・資材
+  - type: textarea
+    id: impact
+    attributes:
+      label: 影響範囲・スケジュール影響
+  - type: input
+    id: approver
+    attributes:
+      label: 承認者

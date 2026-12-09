@@ -1,0 +1,41 @@
+name: テスト実施管理
+description: テスト実施単位の進捗を記録
+labels: [test]
+body:
+  - type: input
+    id: test_id
+    attributes:
+      label: テストID
+      placeholder: ITB-001
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: 工程
+      options: [ITB, ST, ST-03]
+    validations:
+      required: true
+  - type: input
+    id: team
+    attributes:
+      label: 担当チーム
+    validations:
+      required: true
+  - type: input
+    id: planned
+    attributes:
+      label: 実施予定日 (YYYY-MM-DD)
+  - type: input
+    id: actual
+    attributes:
+      label: 実施日 (YYYY-MM-DD)
+  - type: dropdown
+    id: result
+    attributes:
+      label: 実施結果
+      options: [未実施, Pass, Fail, Blocked]
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 実施内容・証跡・関連障害Issue

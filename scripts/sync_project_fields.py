@@ -5,7 +5,7 @@ import argparse,csv,datetime,json,os,re,sys,time,urllib.request,urllib.error
 COLUMNS=['Test ID','Title','Team','Phase','Planned Date','Actual Date','Test Result']
 MARKER=re.compile(r'<!-- MUSK-TEST-ID: ([A-Za-z0-9_.-]+) -->')
 TITLE=re.compile(r'^\[([A-Za-z0-9_.-]+)\]')
-Q_PROJECT='''query($owner:String!,$number:Int!){user(login:$owner){projectV2(number:$number){...P}} organization(login:$owner){projectV2(number:$number){...P}}} fragment P on ProjectV2 {id title fields(first:100){nodes{... on ProjectV2FieldCommon{id name dataType} ... on ProjectV2SingleSelectField{id name options{id name}}}}}'''
+Q_PROJECT='''query($owner:String!,$number:Int!){user(login:$owner){projectV2(number:$number){id title fields(first:100){nodes{... on ProjectV2FieldCommon{id name dataType} ... on ProjectV2SingleSelectField{id name dataType options{id name}}}}}}}'''
 Q_ITEMS='''query($id:ID!,$after:String){node(id:$id){... on ProjectV2{items(first:100,after:$after){pageInfo{hasNextPage endCursor} nodes{id content{... on Issue{id number repository{nameWithOwner} title body}} fieldValues(first:30){nodes{... on ProjectV2ItemFieldTextValue{field{... on ProjectV2FieldCommon{name}} text} ... on ProjectV2ItemFieldDateValue{field{... on ProjectV2FieldCommon{name}} date} ... on ProjectV2ItemFieldSingleSelectValue{field{... on ProjectV2FieldCommon{name}} name}}}}}}}}'''
 Q_ISSUES='''query($owner:String!,$name:String!,$after:String){repository(owner:$owner,name:$name){issues(first:100,after:$after,states:[OPEN,CLOSED]){pageInfo{hasNextPage endCursor} nodes{id number title body}}}}'''
 M_ADD='''mutation($project:ID!,$content:ID!){addProjectV2ItemById(input:{projectId:$project,contentId:$content}){item{id}}}'''
@@ -80,8 +80,8 @@ def main():
   if '/' not in args.repo:raise ValueError('repoはowner/repo形式')
   client=Client(token)
   data=client.gql(Q_PROJECT,{'owner':args.owner,'number':args.project_number})
-  project=(data.get('user') or {}).get('projectV2') or (data.get('organization') or {}).get('projectV2')
-  if not project:raise ValueError('Projectが見つかりません。ownerとnumber、トークン権限を確認')
+  project=(data.get('user') or {}).get('projectV2')
+  if not project:raise ValueError('個人Projectが見つかりません。owner、number、トークン権限を確認')
   pid=project['id'];fields={x['name']:x for x in project['fields']['nodes'] if x and x.get('name')}
   required=['Test ID','Team','Phase','Planned Date','Actual Date','Test Result','Status']
   missing=[f for f in required if f not in fields]

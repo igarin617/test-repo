@@ -1,0 +1,38 @@
+name: Import Test Cases CSV
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'test-data/test-cases.csv'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'プレビューのみ (true = Issueを作成しない)'
+        required: true
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: import-test-cases
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate and import CSV
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python scripts/import_test_cases.py test-data/test-cases.csv --repo "$REPOSITORY" --dry-run
+          else
+            python scripts/import_test_cases.py test-data/test-cases.csv --repo "$REPOSITORY"
+          fi

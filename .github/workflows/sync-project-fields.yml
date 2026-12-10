@@ -1,0 +1,43 @@
+name: Sync CSV to Test Project
+on:
+  workflow_dispatch:
+    inputs:
+      project_owner:
+        description: 'Project owner (GitHub user or organization login)'
+        required: true
+        type: string
+      project_number:
+        description: 'Project number (URL /projects/NUMBER)'
+        required: true
+        type: string
+      apply:
+        description: 'Apply changes (false = preview only)'
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: musk-project-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preview or apply Project fields
+        env:
+          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+          PROJECT_OWNER: ${{ inputs.project_owner }}
+          PROJECT_NUMBER: ${{ inputs.project_number }}
+          REPOSITORY: ${{ github.repository }}
+          APPLY: ${{ inputs.apply }}
+        run: |
+          if [ "$APPLY" = "true" ]; then
+            python scripts/sync_project_fields.py test-data/test-cases.csv --repo "$REPOSITORY" --owner "$PROJECT_OWNER" --project-number "$PROJECT_NUMBER" --apply
+          else
+            python scripts/sync_project_fields.py test-data/test-cases.csv --repo "$REPOSITORY" --owner "$PROJECT_OWNER" --project-number "$PROJECT_NUMBER"
+          fi

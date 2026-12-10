@@ -1,0 +1,13 @@
+{
+  "repository": "test-repo",
+  "project_name": "テスト進捗・予実管理",
+  "visibility": "private",
+  "fields": [
+    {"name": "Team", "type": "TEXT"},
+    {"name": "Phase", "type": "SINGLE_SELECT", "options": ["ITB", "ST", "ST-03"]},
+    {"name": "Test ID", "type": "TEXT"},
+    {"name": "Planned Date", "type": "DATE"},
+    {"name": "Actual Date", "type": "DATE"},
+    {"name": "Test Result", "type": "SINGLE_SELECT", "options": ["未実施", "Pass", "Fail", "Blocked"]}
+  ]
+}

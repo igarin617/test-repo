@@ -1,4 +1,6 @@
-Test ID,Title,Team,Phase,Planned Date,Actual Date,Test Result
-ITB-DEMO-001,API正常系確認,AI基盤,ITB,2026-12-15,,未実施
+﻿Test ID,Title,Team,Phase,Planned Date,Actual Date,Test Result
+ITB-DEMO-001,API正常系確認,AI基盤,ITB,2026-12-20,,未実施
 ITB-DEMO-002,API異常系確認,AI基盤,ITB,2026-12-16,,未実施
-ITB-DEMO-003,データ登録確認,機能開発,ITB,2026-12-17,,未実施
+ITB-DEMO-003,データ登録確認,機能開発,ITB,2026-12-22,,未実施
+ITB-DEMO-004,ログ出力確認,AI基盤,ITB,2026-12-23,,未実施
+ITB-DEMO-005,エラー処理確認,機能開発,ITB,2026-12-24,,未実施

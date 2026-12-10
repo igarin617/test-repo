@@ -109,7 +109,12 @@ def main():
    changes=[]
    for name in ('Test ID','Team','Phase','Planned Date','Actual Date','Test Result'):
     val=(row[name] or '').strip()
-    if not val or existing.get(name):continue # protect all existing values, including actual/result
+    if not val:continue
+    # Planned Date is CSV-owned: update only when the date actually differs.
+    # Other existing fields (including execution results and Status) remain protected.
+    if name == 'Planned Date':
+     if existing.get(name) == val:continue
+    elif existing.get(name):continue
     field=fields[name]
     if field.get('dataType')=='SINGLE_SELECT':
      opt=next((x for x in field.get('options',[]) if x['name']==val),None)
@@ -133,7 +138,7 @@ def main():
    for name,fid,value in changes:
     client.gql(M_SET,{'project':pid,'item':item['id'],'field':fid,'value':value})
     time.sleep(.2)
-  print('完了。既存の値は上書きしていません。' if args.apply else 'プレビュー完了。変更は行っていません。')
+  print('完了。Planned DateはCSVに同期し、その他の既存値は保護しました。' if args.apply else 'プレビュー完了。変更は行っていません。')
   return 0
  except (ValueError,RuntimeError,KeyError,urllib.error.URLError) as e:
   print('ERROR:',e,file=sys.stderr);return 1
